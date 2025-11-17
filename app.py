@@ -71,7 +71,7 @@ def summarize_text():
         input_text = request.form.get('text', '').strip()
         
         if not input_text:
-            return render_template('result.html', 
+            return render_template('results.html', 
                                  error="Please enter some text to summarize!")
         
         # Clean the text
@@ -79,7 +79,7 @@ def summarize_text():
         
         # Check if text is too short
         if len(cleaned_text.split()) < 50:
-            return render_template('result.html',
+            return render_template('results.html',
                                  error="Text is too short. Please enter at least 50 words.")
         
         # Chunk text if it's too long
@@ -116,7 +116,7 @@ def summarize_text():
         summary_words = len(final_summary.split())
         compression_ratio = round((1 - summary_words/original_words) * 100, 1)
         
-        return render_template('result.html',
+        return render_template('results.html',
                              original_text=input_text,
                              summary=final_summary,
                              original_words=original_words,
@@ -125,7 +125,7 @@ def summarize_text():
         
     except Exception as e:
         print(f"Error: {str(e)}")
-        return render_template('result.html',
+        return render_template('results.html',
                              error=f"An error occurred: {str(e)}")
 
 @app.route('/api/summarize', methods=['POST'])

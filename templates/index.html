@@ -36,11 +36,18 @@ Minimum 50 words required."
                 </div>
 
                 <div class="form-actions">
-                    <button type="submit" id="submitBtn">
-                        <i class="fas fa-magic"></i> Generate Summary
+                    <button type="submit" id="submitBtn" class="btn btn-primary">
+                        <span class="btn-icon">
+                            <i class="fas fa-magic"></i>
+                        </span>
+                        <span class="btn-text">Generate Summary</span>
+                        <span class="btn-hint" aria-hidden="true">Need ≥ 50 words</span>
                     </button>
-                    <button type="button" id="clearBtn">
-                        <i class="fas fa-trash"></i> Clear Text
+                    <button type="button" id="clearBtn" class="btn btn-ghost">
+                        <span class="btn-icon">
+                            <i class="fas fa-eraser"></i>
+                        </span>
+                        <span class="btn-text">Clear Text</span>
                     </button>
                 </div>
             </form>
@@ -56,9 +63,6 @@ Minimum 50 words required."
             </div>
         </div>
 
-        <footer>
-            <p>Built with <i class="fas fa-heart"></i> using BART Large CNN model</p>
-        </footer>
     </div>
 
     <script>
@@ -68,6 +72,21 @@ Minimum 50 words required."
         const submitBtn = document.getElementById('submitBtn');
         const clearBtn = document.getElementById('clearBtn');
         const form = document.getElementById('summarizerForm');
+        const submitBtnIcon = submitBtn.querySelector('.btn-icon i');
+        const submitBtnText = submitBtn.querySelector('.btn-text');
+        const submitBtnHint = submitBtn.querySelector('.btn-hint');
+
+        function setSubmitButtonState({ iconClass, text, disabled, warning = false }) {
+            submitBtnIcon.className = iconClass;
+            submitBtnText.textContent = text;
+            submitBtn.disabled = disabled;
+            submitBtn.classList.toggle('btn-warning', warning);
+            if (!warning) {
+                submitBtnHint.setAttribute('aria-hidden', 'true');
+            } else {
+                submitBtnHint.setAttribute('aria-hidden', 'false');
+            }
+        }
 
         function updateWordCount() {
             const text = textArea.value.trim();
@@ -76,11 +95,18 @@ Minimum 50 words required."
             
             // Update button state
             if (words < 50) {
-                submitBtn.disabled = true;
-                submitBtn.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Need at least 50 words';
+                setSubmitButtonState({
+                    iconClass: 'fas fa-triangle-exclamation',
+                    text: 'Awaiting Input',
+                    disabled: true,
+                    warning: true
+                });
             } else {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = '<i class="fas fa-magic"></i> Generate Summary';
+                setSubmitButtonState({
+                    iconClass: 'fas fa-magic',
+                    text: 'Generate Summary',
+                    disabled: false
+                });
             }
         }
 
@@ -97,8 +123,11 @@ Minimum 50 words required."
 
         // Form submission with loading state
         form.addEventListener('submit', function(e) {
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            setSubmitButtonState({
+                iconClass: 'fas fa-spinner fa-spin',
+                text: 'Processing...',
+                disabled: true
+            });
         });
 
         // Initialize
