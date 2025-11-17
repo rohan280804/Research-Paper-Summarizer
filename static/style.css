@@ -12,12 +12,11 @@ html {
 body {
     font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     line-height: 1.6;
-    color: #e5e7eb;
-    background:
-        radial-gradient(circle at 0% 0%, #1f2937 0, transparent 50%),
-        radial-gradient(circle at 100% 100%, #0f172a 0, transparent 55%),
-        radial-gradient(circle at 100% 0%, #1d4ed8 0, transparent 45%),
-        #020617;
+    color: #e2e8f0;
+    background: radial-gradient(circle at top, rgba(15, 23, 42, 0.7), transparent 50%),
+                radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.12), transparent 55%),
+                radial-gradient(circle at 80% 0%, rgba(56, 189, 248, 0.1), transparent 60%),
+                linear-gradient(135deg, #020617 0%, #0b1120 50%, #020617 100%);
     min-height: 100vh;
 }
 
@@ -88,16 +87,15 @@ header p {
 /* Main Content Card */
 .main-content {
     flex: 1;
-    background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.06), transparent 55%),
-                radial-gradient(circle at bottom right, rgba(129, 140, 248, 0.08), transparent 60%),
-                rgba(15, 23, 42, 0.94);
-    border-radius: 18px;
-    padding: 32px 32px 28px;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(2, 6, 23, 0.98));
+    border-radius: 24px;
+    padding: 36px 36px 30px;
     box-shadow:
-        0 22px 45px rgba(15, 23, 42, 0.85),
-        0 0 0 1px rgba(148, 163, 184, 0.25);
+        0 25px 60px rgba(2, 6, 23, 0.95),
+        0 0 0 1px rgba(99, 102, 241, 0.2);
     margin-bottom: 22px;
-    backdrop-filter: blur(18px);
+    backdrop-filter: blur(24px);
+    border: 1px solid rgba(15, 118, 198, 0.25);
 }
 
 /* Form Styles */
@@ -121,19 +119,21 @@ header p {
 
 textarea {
     width: 100%;
-    padding: 14px 14px 16px;
-    border-radius: 14px;
-    font-size: 0.98rem;
+    padding: 18px 18px 20px;
+    border-radius: 18px;
+    font-size: 1rem;
     font-family: inherit;
     resize: vertical;
-    min-height: 230px;
-    background: radial-gradient(circle at top left, rgba(30, 64, 175, 0.35), transparent 60%),
-                radial-gradient(circle at bottom right, rgba(15, 23, 42, 0.9), transparent 55%),
-                #020617;
-    color: #e5e7eb;
-    border: 1px solid rgba(148, 163, 184, 0.7);
-    box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.9);
-    transition: border-color 0.23s ease, box-shadow 0.23s ease, background 0.23s ease, transform 0.05s ease;
+    min-height: 260px;
+    background: radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.35), transparent 65%),
+                radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.25), transparent 60%),
+                rgba(2, 6, 23, 0.92);
+    color: #f8fafc;
+    border: 1px solid rgba(79, 70, 229, 0.5);
+    box-shadow:
+        inset 0 0 0 1px rgba(15, 23, 42, 0.9),
+        0 20px 45px rgba(15, 23, 42, 0.7);
+    transition: border-color 0.23s ease, box-shadow 0.23s ease, transform 0.08s ease;
 }
 
 textarea::placeholder {
@@ -168,7 +168,7 @@ textarea:focus {
     justify-content: center;
     gap: 8px;
     padding: 11px 20px;
-    background: linear-gradient(135deg, #38bdf8, #6366f1);
+    background: linear-gradient(135deg, #0ea5e9, #6366f1 60%, #a855f7);
     color: #f9fafb;
     text-decoration: none;
     border: none;
@@ -236,20 +236,33 @@ textarea:focus {
     content: "";
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at top left, rgba(248, 250, 252, 0.22), transparent 55%);
+    border-radius: inherit;
+    background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.22), transparent 55%);
     opacity: 0;
-    transition: opacity 0.25s ease;
+    transition: opacity 0.35s ease;
 }
 
-.btn:hover::after {
+.btn::before {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border-radius: inherit;
+    border: 1px solid rgba(248, 250, 252, 0.15);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.btn:hover::after,
+.btn:hover::before {
     opacity: 1;
 }
 
 .btn:hover {
-    transform: translateY(-1px);
+    transform: translateY(-2px);
     box-shadow:
-        0 18px 38px rgba(37, 99, 235, 0.7),
-        0 0 0 1px rgba(191, 219, 254, 0.7);
+        0 24px 48px rgba(14, 165, 233, 0.45),
+        0 0 0 1px rgba(191, 219, 254, 0.6);
+    filter: brightness(1.05);
 }
 
 .btn:active {
@@ -308,11 +321,14 @@ textarea:focus {
 
 /* Tips Section */
 .tips {
-    background: radial-gradient(circle at top left, rgba(31, 41, 55, 0.9), rgba(15, 23, 42, 0.9));
-    padding: 20px 20px 18px;
-    border-radius: 16px;
-    margin-top: 26px;
-    border: 1px solid rgba(55, 65, 81, 0.9);
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(2, 6, 23, 0.92));
+    padding: 24px 24px 22px;
+    border-radius: 20px;
+    margin-top: 28px;
+    border: 1px solid rgba(71, 85, 105, 0.8);
+    box-shadow:
+        0 20px 38px rgba(2, 6, 23, 0.9),
+        0 0 0 1px rgba(15, 23, 42, 0.8);
 }
 
 .tips h3 {
@@ -354,23 +370,24 @@ textarea:focus {
 /* Results Page Styles */
 .stats-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 16px;
-    margin-bottom: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
 }
 
 .stat-card {
-    background: radial-gradient(circle at top left, rgba(37, 99, 235, 0.6), rgba(15, 23, 42, 0.96));
+    background: linear-gradient(145deg, rgba(15, 118, 198, 0.35), rgba(14, 116, 144, 0.15));
     color: #f9fafb;
-    padding: 16px 16px 15px;
-    border-radius: 16px;
+    padding: 20px 20px 18px;
+    border-radius: 20px;
     display: flex;
     align-items: center;
-    gap: 14px;
-    border: 1px solid rgba(129, 140, 248, 0.7);
+    gap: 16px;
+    border: 1px solid rgba(56, 189, 248, 0.35);
     box-shadow:
-        0 16px 34px rgba(15, 23, 42, 0.85),
-        0 0 0 1px rgba(15, 23, 42, 0.9);
+        0 24px 46px rgba(2, 6, 23, 0.9),
+        0 0 0 1px rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(14px);
 }
 
 .stat-card i {
@@ -416,13 +433,16 @@ textarea:focus {
 
 .summary-box,
 .original-box {
-    background: radial-gradient(circle at top left, rgba(30, 64, 175, 0.3), rgba(15, 23, 42, 0.98));
-    padding: 20px 20px 18px;
-    border-radius: 16px;
-    border: 1px solid rgba(129, 140, 248, 0.75);
-    margin-bottom: 12px;
+    background: linear-gradient(120deg, rgba(15, 23, 42, 0.9), rgba(2, 6, 23, 0.95));
+    padding: 24px 24px 20px;
+    border-radius: 22px;
+    border: 1px solid rgba(99, 102, 241, 0.45);
+    margin-bottom: 14px;
     max-height: 420px;
     overflow-y: auto;
+    box-shadow:
+        inset 0 0 25px rgba(15, 23, 42, 0.7),
+        0 18px 38px rgba(2, 6, 23, 0.85);
 }
 
 .summary-box::-webkit-scrollbar,
